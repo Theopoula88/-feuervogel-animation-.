@@ -1,0 +1,10 @@
+#stage { --ground:#FFFFFF; --main:#1F5FBF; --second:#0E2A5C; --accent:#8CC4FF; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+.ground { position:absolute; inset:0; background:var(--ground); overflow:hidden }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:24px } .words > * { margin:0 }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:170px; line-height:1.05; font-weight:700 }
+#stage { --feather:color-mix(in srgb, var(--main) 85%, var(--ground)); --plume:color-mix(in srgb, var(--main) 60%, var(--second)); --glint:color-mix(in srgb, var(--accent) 55%, var(--ground)); --puff:color-mix(in srgb, var(--accent) 12%, var(--ground)); --puffshade:color-mix(in srgb, var(--accent) 38%, var(--ground)); --veil:color-mix(in srgb, var(--accent) 70%, var(--main)) }
+.sky { position:absolute; inset:0 }
+.art { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.edge { position:absolute; inset:0; background:radial-gradient(100% 90% at 50% 45%, transparent 60%, color-mix(in srgb, var(--main) 16%, transparent)) }
+.calm { position:absolute; background:radial-gradient(closest-side, color-mix(in srgb, var(--ground) 80%, transparent) 55%, transparent) }
+.word { position:absolute; left:0; top:0; white-space:nowrap; font-family:var(--display, var(--sans, system-ui, sans-serif)); font-weight:700; font-size:76px; line-height:1; color:var(--second) }

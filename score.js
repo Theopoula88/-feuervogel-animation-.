@@ -1,0 +1,23 @@
+kit.score(function (S, T) {
+  const B = 60 / 90, hit = T.ankunft + 2.5;
+  S.tempo(90, { t0: hit - 16 * B });
+  S.program('pad', 'pad', { rev: 0.7 }); S.program('glock', 'glock', { rev: 0.5, pan: 0.15 }); S.program('vibes', 'vibes', { rev: 0.5, pan: -0.15 }); S.program('bass', 'bass');
+  S.note('pad', 'D3', { t: 0, dur: 1.4, vel: 24 });
+  S.chord('pad', ['D3', 'A3', 'F#4'], { beat: 0, beats: 4, vel: 34 });
+  S.chord('pad', ['B2', 'F#3', 'D4'], { beat: 4, beats: 4, vel: 38 });
+  S.chord('pad', ['G2', 'D3', 'B3'], { beat: 8, beats: 4, vel: 42 });
+  S.chord('pad', ['A2', 'E3', 'C#4'], { beat: 12, beats: 4, vel: 46 });
+  S.chord('pad', ['D3', 'A3', 'F#4', 'D5'], { beat: 16, beats: 6, vel: 72 });
+  S.pattern('glock', 'x.x.X.x.', { from: 0, repeat: 3, pitch: ['F#5', 'A5', 'D6', 'A5', 'E5', 'A5', 'C#6', 'B5'], vel: 50 });
+  S.drums({ shaker: 'xoxoxoxo' }, { from: 8, repeat: 1 });
+  S.note('bass', 'G2', { beat: 8, beats: 4, vel: 50 }); S.note('bass', 'A2', { beat: 12, beats: 4, vel: 54 }); S.note('bass', 'D2', { beat: 16, beats: 6, vel: 70 });
+  S.run('vibes', ['A4', 'C#5', 'E5', 'A5', 'C#6', 'E6'], { t: S.beat(13), step: B / 2, vel: 40, cresc: 1.5 });
+  S.drum('kick', { beat: 16, vel: 70 });
+  S.note('glock', 'D6', { beat: 16, beats: 4, vel: 74 }); S.note('glock', 'A5', { beat: 16.5, beats: 3, vel: 54 });
+  S.fx('sparkle', 0.4, { vel: 40 }); S.fx('pop', 0.6, { vel: 38 }); S.fx('pop', 0.9, { vel: 38, pitch: 2 }); S.fx('pop', 1.2, { vel: 38, pitch: 4 });
+  S.fx('whoosh', T.flug + 5.2, { dur: 0.8, vel: 40 });
+  S.fx('whoosh', T.ankunft, { dur: 0.7, vel: 46, into: 1 });
+  S.fx('pop', T.ankunft + 1.9, { vel: 44 }); S.fx('pop', T.ankunft + 2.2, { vel: 44, pitch: 2 }); S.fx('pop', T.ankunft + 2.5, { vel: 48, pitch: 4 });
+  S.fx('chime', hit, { vel: 60 }); S.fx('sparkle', T.ankunft + 2.7, { vel: 44 });
+  S.master({ gain: -6, fadeOut: 1.4 });
+});
